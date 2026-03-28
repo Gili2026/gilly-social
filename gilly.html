@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gilly Network</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(-45deg, purple, pink, red, yellow);
+  background-size: 400% 400%;
+  animation: bg 8s ease infinite;
+  color: white;
+  text-align: center;
+}
+
+@keyframes bg {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+nav {
+  background: rgba(0,0,0,0.4);
+  padding: 15px;
+}
+
+.card {
+  width: 340px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+}
+
+input, textarea {
+  width: 90%;
+  padding: 10px;
+  margin: 8px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.post {
+  background: rgba(0,0,0,0.2);
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  🔔 <span id="notify">0</span> Notifications
+</nav>
+
+<div class="card">
+  <h2>Create Account</h2>
+  <input id="user" placeholder="Username">
+  <input id="pass" type="password" placeholder="Password">
+  <button onclick="register()">Register</button>
+  <p id="account"></p>
+</div>
+
+<div class="card">
+  <h2>Search User</h2>
+  <input id="search" placeholder="Search name">
+  <button onclick="searchUser()">Search</button>
+  <p id="result"></p>
+</div>
+
+<div class="card">
+  <h2>Create Post</h2>
+  <textarea id="postText" placeholder="Write post..."></textarea>
+  <button onclick="addPost()">Post</button>
+</div>
+
+<div id="posts"></div>
+
+<script>
+function register() {
+  let user = document.getElementById("user").value;
+  let pass = document.getElementById("pass").value;
+
+  localStorage.setItem("username", user);
+  localStorage.setItem("password", pass);
+
+  document.getElementById("account").innerHTML = "Account created for " + user;
+}
+
+function searchUser() {
+  let search = document.getElementById("search").value;
+  let saved = localStorage.getItem("username");
+
+  if(search === saved) {
+    document.getElementById("result").innerHTML = "User found: " + saved;
+  } else {
+    document.getElementById("result").innerHTML = "User not found";
+  }
+}
+
+function addPost() {
+  let text = document.getElementById("postText").value;
+  let post = document.createElement("div");
+  post.className = "post";
+  post.innerHTML = text;
+  document.getElementById("posts").prepend(post);
+
+  let n = document.getElementById("notify");
+  n.innerHTML = parseInt(n.innerHTML) + 1;
+}
+</script>
+
+</body>
+</html>
